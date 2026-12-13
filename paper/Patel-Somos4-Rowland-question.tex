@@ -1,0 +1,303 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\Mean}{\mathbf{M}}
+
+\title{Somos-4 is not a C-finite sequence sampled at polynomial\\ or exponential-polynomial places\\[4pt]
+\large An answer to Eric Rowland's question in Ekhad and Zeilberger (2013)}
+\author{Zeel Patel}
+\date{14 December 2026}
+
+\renewcommand{\labelitemii}{$\circ$}
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Ekhad and Zeilberger observed that a C-finite sequence $f$ sampled at places $p(n)$ that are polynomials or exponential polynomials in $n$ satisfies non-linear recurrences, a supply of ``Somos-like miracles'', and offered \$100 to the OEIS Foundation for an answer to Eric Rowland's question whether the original Somos-4 sequence is a subsequence of a C-finite sequence. Read literally, the answer is a trivial yes. For the places of their Main Theorem the answer is no. We prove that there is no C-finite sequence $f$ (over $\C$) and no integer-valued polynomial $p$ such that Somos-4, $s=1,1,1,1,2,3,7,23,\dots$ (A006720), satisfies $s(n)=f(p(n))$ for all large $n$, even along an arithmetic progression of indices. The proof uses only classical facts on Weierstrass and theta functions, Weyl's equidistribution theorem and mean values. We deduce the same for exponential-polynomial places $\mathrm{POL}(n,2^n,\dots,m^n)$ from the theorem of Evertse and van der Poorten and Schlickewei on the growth of non-degenerate linear recurrences. Along the way we rewrite Hone's sigma-function formula for Somos-4 as
+$s(n)=K\,\e^{D(n-3/2)^2}\,\vartheta_4\big(\pi\theta(n-\tfrac32),q\big)$ with explicit real constants.
+\end{abstract}
+
+\section{The question}\label{sec:question}
+
+Ekhad and Zeilberger \cite{EZ} prove (Main Theorem) that if $f$ satisfies a linear recurrence with constant coefficients and $p(n)=\mathrm{POL}(n,2^n,3^n,\dots,m^n)$ for a polynomial $\mathrm{POL}$, then $f(p(n))$ satisfies a non-linear recurrence. The acknowledgement of the revised version on Zeilberger's website (12 June 2013; it is not in the arXiv version of 21 March 2013) ends:
+\begin{quote}
+``Eric Rowland raised the intriguing question whether the original Somos-4 sequence is a subsequence of a $C$-finite sequence. Good question! We are hereby offering to donate \$100 to the OEIS Foundation in honor of the first human (or machine) to answer this intriguing question.''
+\end{quote}
+
+\paragraph{Notation.} We use the OEIS indexing \cite{OEIS}: $s(0)=s(1)=s(2)=s(3)=1$ and
+\[ s(n)\,s(n-4)=s(n-1)\,s(n-3)+s(n-2)^2 \qquad(n\ge 4),\]
+so $s=1,1,1,1,2,3,7,23,59,314,\dots$ (A006720); all $s(n)$ are integers \cite{Mal}. Setting $s(n)=s(3-n)$ for $n<0$ extends $s$ to a sequence of positive integers on $\Z$ that satisfies the recurrence at every index $n\in\Z$: the reflection $n\mapsto3-n$ carries the recurrence at index $n$ to the recurrence at index $7-n$, and one of $n$, $7-n$ is at least $4$. As all terms are nonzero, this is the extension obtained by running the recurrence backwards. The sequence of \cite{EZ} is $a(n)=s(n-1)$, $n\ge1$; shifting the index does not affect any statement below. A sequence $f:\Z_{\ge1}\to\C$ is \emph{C-finite} if $f(N)=\sum_{i=1}^{d}c_if(N-i)$ for all $N>d$, with constants $c_i\in\C$ ($c_d=0$ allowed). Then there are pairwise distinct $\lambda_1,\dots,\lambda_J\in\C^{*}$ and polynomials $P_j\in\C[x]$ with
+\begin{equation}\label{eq:binet}
+f(N)=\sum_{j=1}^{J}P_j(N)\,\lambda_j^{N}\qquad (N>d).
+\end{equation}
+We write $\e(x)=\exp(2\pi i x)$.
+
+\section{The literal reading: a trivial yes}
+
+\begin{proposition}\label{prop:literal}
+Let $f(N)=1$ for $1\le N\le 4$ and $f(N)=N-3$ for $N\ge4$, that is $f=1,1,1,1,2,3,4,5,\dots$. Then $f$ is C-finite (characteristic polynomial $x^3(x-1)^2$), and $a(n)=f(\pi(n))$ for the strictly increasing places $\pi(n)=n$ $(n\le3)$, $\pi(n)=a(n)+3$ $(n\ge4)$.
+\end{proposition}
+
+\begin{proof}
+$f(N)=2f(N-1)-f(N-2)$ for $N\ge6$, an order-5 recurrence with characteristic polynomial $x^5-2x^4+x^3$. The Somos-4 terms are positive and $s(n)>s(n-1)$ for $n\ge4$: if $s(k)\ge s(k-1)$ for all $1\le k<n$, then $s(n)=\big(s(n-1)s(n-3)+s(n-2)^2\big)/s(n-4)>s(n-1)\,s(n-3)/s(n-4)\ge s(n-1)$. Hence the places are strictly increasing and $f(\pi(n))=a(n)$.
+\end{proof}
+
+Allowing $c_d=0$ is not needed: the sequence $g$ with $g(N)=1$ for even $N$ and $g(N)=(N-5)/2$ for odd $N$ satisfies $g(N)=2g(N-2)-g(N-4)$ for all $N\ge5$ (characteristic polynomial $(x^2-1)^2$), and $a(n)=g(\pi'(n))$ for the strictly increasing places $\pi'(n)=2n$ $(n\le4)$, $\pi'(n)=2a(n)+5$ $(n\ge5)$. Any integer sequence that is eventually strictly increasing embeds in this way, so the literal reading cannot be the intended one. In \cite{EZ} the word ``subsequence'' refers to structured places: their recurrences hold for ``any subsequence where the places are either polynomials (e.g.~$n^2$) or exponential (e.g.~$2^n$), or even exponential polynomial''. So we read the question as asking whether Somos-4 is $f(p(n))$ for places $p$ of the kind in their Main Theorem. The answer is no (Corollary~\ref{cor}).
+
+\section{Results}
+
+\begin{theorem}[polynomial places]\label{thm:A}
+Let $f$ be C-finite, let $p\in\Q[x]$ take positive integer values at all large integers, and let $\mathsf a\ge1$ and $\mathsf b$ be integers. Then $s(\mathsf a k+\mathsf b)\ne f(p(k))$ for infinitely many $k$. In particular there is no C-finite $f$ and no integer-valued polynomial $p$ with $a(n)=f(p(n))$ for all large $n$.
+\end{theorem}
+
+\begin{theorem}[exponential-polynomial places]\label{thm:B}
+Let $p(n)=\sum_{\beta\in B}P_\beta(n)\,\beta^n$, where $B$ is a finite set of positive integers with $\max B\ge2$ and the $P_\beta\in\C[x]$ are nonzero, and suppose $p(n)$ is a positive integer for all large $n$. Then for every C-finite $f$ and all integers $\mathsf a\ge1$, $\mathsf b$, we have $s(\mathsf a k+\mathsf b)\ne f(p(k))$ for infinitely many $k$.
+\end{theorem}
+
+\begin{corollary}\label{cor}
+For every place sequence $p(n)=\mathrm{POL}(n,2^n,\dots,m^n)$ as in the Main Theorem of \cite{EZ} that takes positive integer values for all large $n$, and every C-finite $f$, the sequence $f(p(n))$ differs from Somos-4 at infinitely many $n$.
+\end{corollary}
+
+\begin{proof}
+Expanding, $p(n)=\sum_\beta P_\beta(n)\beta^n$ with $\beta$ running over products $2^{e_2}\cdots m^{e_m}$. If only $\beta=1$ survives, $p$ is a polynomial (integer-valued at large integers, hence in $\Q[x]$) and Theorem~\ref{thm:A} applies; otherwise Theorem~\ref{thm:B} applies. A constant $p$ is excluded since $s$ is not eventually constant.
+\end{proof}
+
+Theorem~\ref{thm:A} uses only classical facts on Weierstrass and theta functions, Weyl's equidistribution theorem, and elementary mean values. Theorem~\ref{thm:B} uses in addition a deep, ineffective theorem on the growth of linear recurrences (Theorem~\ref{thm:growth} below). The closest earlier result we know, the theorem of Luca and Ward \cite{LW} that an elliptic divisibility sequence is not a linear recurrence sequence sampled at the squares, does not answer the question; Section~\ref{sec:proved} compares it with Theorem~\ref{thm:A}.
+
+\section{The analytic shape of Somos-4}
+
+Let $E:\ Y^2=4x^3-g_2x-g_3$ with $g_2=4$, $g_3=-1$. The substitution $Y=2y+1$ identifies $E$ with $y^2+y=x^3-x$ (Cremona 37a1), and $P=(0,1)\in E(\Q)$ corresponds to $(0,0)$. The discriminant $g_2^3-27g_3^2=37$ is positive, so $4x^3-4x+1$ has real roots $e_1>e_2>e_3$ (numerically $0.8376$, $0.2696$, $-1.1072$; the cubic takes the values $-23,1,-\tfrac12,1$ at $x=-2,0,\tfrac12,1$, so $e_3<0<e_2$), and the period lattice is rectangular: $\Lambda=2\omega_1\Z+2\omega_3\Z$ with $\omega_1>0$ and $\omega_3\in i\R_{>0}$ \cite[\S23.5]{DLMF}. Let $\sigma,\zeta,\wp$ be the Weierstrass functions of $\Lambda$, $\eta_j=\zeta(\omega_j)$, $\tau=\omega_3/\omega_1$ and $q=\e^{i\pi\tau}\in(0,1)$. We use the following classical facts:
+\begin{itemize}
+\item[(W1)] $z\mapsto(\wp(z),\wp'(z))$ is a group isomorphism $\C/\Lambda\to E(\C)$ \cite[Prop.~VI.3.6]{Sil}; $\sigma$ is entire and odd with simple zeros exactly at $\Lambda$ \cite[\S23.2]{DLMF}.
+\item[(W2)] $\sigma(z+2\omega_j)=-\e^{2\eta_j(z+\omega_j)}\sigma(z)$ \cite[23.2.15]{DLMF}; by induction $\sigma(z+2k\omega_3)=(-1)^k\e^{2k\eta_3(z+k\omega_3)}\sigma(z)$ for all $k\in\Z$.
+\item[(W3)] $\sigma(z+w)\sigma(z-w)=\sigma(z)^2\sigma(w)^2\big(\wp(w)-\wp(z)\big)$ \cite[23.10.3]{DLMF} and $\sigma(2z)=-\wp'(z)\sigma(z)^4$ \cite[23.10.10]{DLMF}.
+\item[(W4)] $\sigma(z)=\dfrac{2\omega_1}{\pi}\exp\!\Big(\dfrac{\eta_1z^2}{2\omega_1}\Big)\dfrac{\vartheta_1(\pi z/(2\omega_1),q)}{\vartheta_1'(0,q)}$ \cite[23.6.9]{DLMF}.
+\item[(W5)] $\vartheta_1(w+\tfrac12\pi\tau,q)=i\,q^{-1/4}\e^{-iw}\vartheta_4(w,q)$. This is \cite[20.2.14]{DLMF}, $\vartheta_4(w|\tau)=-iM\vartheta_1(w+\tfrac12\pi\tau|\tau)$, with $M=\e^{iw+i\pi\tau/4}$ \cite[20.2.10]{DLMF}. Here $\vartheta_4(w,q)=\sum_{m\in\Z}(-1)^mq^{m^2}\e^{2imw}$ \cite[20.2.4]{DLMF} $=\prod_{k\ge1}(1-q^{2k})(1-2q^{2k-1}\cos 2w+q^{4k-2})$ \cite[20.5.4]{DLMF}. In particular $\vartheta_4(w,q)$ is even in $w$, and positive for real $w$.
+\end{itemize}
+
+\begin{lemma}\label{lem:P}
+(i) $2P=(1,1)$, $3P=(-1,-1)$, $4P=(2,-5)$. (ii) $P$ has infinite order.
+\end{lemma}
+
+\begin{proof}
+(i) is a direct computation with the chord-tangent law. (ii) Under $(X,Y')=(4x,4Y)$, $E$ becomes $Y'^2=X^3-16X+16$ and $4P\mapsto(8,-20)$. By Nagell-Lutz \cite[Cor.~VIII.7.2]{Sil}, a torsion point $(X,Y')\neq O$ has $Y'=0$ or $Y'^2\mid 4(-16)^3+27\cdot16^2=-9472=-2^8\cdot37$; but $400\nmid 9472$. So $4P$, hence $P$, has infinite order. (Also $E(\Q)\cong\Z$, generated by $P$; LMFDB 37.a1.)
+\end{proof}
+
+\begin{lemma}\label{lem:u}
+There is $t\in\R$ with $\wp(\omega_3+t)=0$ and $\wp'(\omega_3+t)=1$. Put $u=\omega_3+t$ and $\theta=t/\omega_1$. Then $\theta\notin\Q$.
+\end{lemma}
+
+\begin{proof}
+For real $t$, $\overline{\omega_3+t}=-\omega_3+t\equiv\omega_3+t\pmod\Lambda$ and $g_2,g_3$ are real, so $\wp(\omega_3+t)$ and $\wp'(\omega_3+t)$ are real and finite. By (W1) the map $t\mapsto(\wp,\wp')(\omega_3+t)$ embeds the circle $\R/2\omega_1\Z$ continuously and injectively into $E(\R)\setminus\{O\}$, which is the disjoint union of the unbounded branch $\{x\ge e_1\}$ (homeomorphic to $\R$) and the oval $\{e_3\le x\le e_2\}$ (a circle). The image is homeomorphic to a circle, so it is not contained in the branch, hence lies in the oval and, being a closed connected subset of the oval homeomorphic to a circle, equals the oval. Since $e_3<0<e_2$, $P=(0,1)$ lies on the oval. If $\theta=r/s$ with $s\ge1$, then $2s u=2s\omega_3+2r\omega_1\in\Lambda$, so $2sP=O$ by (W1), contradicting Lemma~\ref{lem:P}.
+\end{proof}
+
+\begin{proposition}\label{prop:sigma}
+For all $n\in\Z$, \quad $s(n)=(-1)^n\,\sigma\big((2n-3)u\big)\big/\sigma(u)^{(2n-3)^2}.$
+\end{proposition}
+
+\begin{proof}
+Let $\tau_n$ denote the right side and $\psi_k=\sigma(ku)/\sigma(u)^{k^2}$. Since $P$ has infinite order, $(2n-3)u\notin\Lambda$ and $\tau_n\ne0$ for every $n\in\Z$. With $z=ku$, $w=u$ in (W3) and division by $\sigma(u)^{2k^2+2}$: $\psi_{k+1}\psi_{k-1}=\psi_k^2(\wp(u)-\wp(ku))$. Also $\psi_1=1$ and $\psi_2=-\wp'(u)=-1$ by (W3). As $\wp(ku)$ is the $x$-coordinate of $kP$, Lemma~\ref{lem:P} gives $\psi_3=\psi_2^2(0-1)=-1$ and $\psi_4=\psi_3^2(0+1)/\psi_2=-1$.
+Now put $z=(2n-3)u$. By (W3) with $w=2u$ and $w=4u$, using $(2n-1)^2+(2n-5)^2-2(2n-3)^2=8$ and $(2n+1)^2+(2n-7)^2-2(2n-3)^2=32$,
+\[\frac{\tau_{n+1}\tau_{n-1}}{\tau_n^2}=\psi_2^2\big(\wp(2u)-\wp(z)\big),\qquad \frac{\tau_{n+2}\tau_{n-2}}{\tau_n^2}=\psi_4^2\big(\wp(4u)-\wp(z)\big).\]
+Since $\psi_2^2=\psi_4^2=1$, $\wp(2u)=1$ and $\wp(4u)=2$, subtracting gives $\tau_{n+2}\tau_{n-2}=\tau_{n+1}\tau_{n-1}+\tau_n^2$ for every $n\in\Z$. Finally $\tau_0=-\psi_3=1$, $\tau_1=1$, $\tau_2=1$, $\tau_3=-\psi_3=1$ (using that $\sigma$ is odd). So $\tau$ and $s$ are sequences on $\Z$ with nonzero terms that satisfy the Somos-4 recurrence at every index and have the same four initial values; running the recurrence forwards and backwards, they coincide.
+\end{proof}
+
+\begin{proposition}\label{prop:theta}
+There are $C,\alpha,\beta\in\C^{*}$ such that for all $n\in\Z$
+\begin{equation}\label{eq:shape}
+s(n)=C\,\alpha^n\beta^{n^2}\,L(n),\qquad L(n):=\vartheta_4\big(\pi\theta(n-\tfrac32),q\big)=\sum_{m\in\Z}c_m\,\e(m\theta n),\quad c_m=(-1)^mq^{m^2}\e^{-3\pi i m\theta}.
+\end{equation}
+Moreover $\Phi(n):=C\alpha^n\beta^{n^2}$ is real and positive, $\Phi(n)=\exp(Dn^2+En+F)$ with real $D,E,F$, $D>0$, and $\log s(n)=Dn^2+O(n)$.
+\end{proposition}
+
+\begin{proof}
+Write $(2n-3)u=\omega_3+y_n+2(n-2)\omega_3$ with $y_n=(2n-3)t\in\R$. By (W2) with $k=n-2\in\Z$, then (W4) and (W5) with $w=\pi y_n/(2\omega_1)$:
+\[\sigma\big((2n-3)u\big)=(-1)^{n}\e^{2(n-2)\eta_3((n-1)\omega_3+y_n)}\;\frac{2\omega_1}{\pi\vartheta_1'(0,q)}\,\e^{\eta_1(\omega_3+y_n)^2/(2\omega_1)}\;i\,q^{-1/4}\,\e^{-i\pi y_n/(2\omega_1)}\;\vartheta_4\Big(\frac{\pi y_n}{2\omega_1},q\Big).\]
+Every factor except the last is $\exp$ of a polynomial of degree at most $2$ in $n$, and so is $\sigma(u)^{-(2n-3)^2}$; this gives \eqref{eq:shape}, because $\pi y_n/(2\omega_1)=\pi\theta(n-\frac32)$. The series for $L$ converges absolutely as $0<q<1$. By (W5), $L$ takes values in $[m_0,M_0]$ with $0<m_0\le M_0$ (continuity and periodicity of $\vartheta_4$ on $\R$), and $s(n)>0$ for all $n\in\Z$, so $\Phi(n)=s(n)/L(n)>0$, and $|C\alpha^n\beta^{n^2}|=\exp(Dn^2+En+F)$ with $D=\log|\beta|$, $E=\log|\alpha|$, $F=\log|C|$.
+
+It remains to show $D>0$. For $n\ge4$ the recurrence gives
+$\log\frac{s(n)s(n-4)}{s(n-1)s(n-3)}=\log\big(1+\rho_n\big)$ with $\rho_n=\frac{s(n-2)^2}{s(n-1)s(n-3)}=\e^{-2D}\frac{L(n-2)^2}{L(n-1)L(n-3)}\ge \e^{-2D}(m_0/M_0)^2=:c>0$, since $2(n-2)^2-(n-1)^2-(n-3)^2=-2$ and the linear and constant terms cancel. On the other hand, with $\ell(n)=\log L(n)$ the left side equals $6D+\big(\ell(n)-\ell(n-1)\big)-\big(\ell(n-3)-\ell(n-4)\big)$, because $n^2+(n-4)^2-(n-1)^2-(n-3)^2=6$. Summing over $4\le n\le N$ the $\ell$-terms telescope to $O(1)$, so $6D(N-3)+O(1)\ge (N-3)\log(1+c)$, whence $6D\ge\log(1+c)>0$.
+\end{proof}
+
+\begin{corollary}[closed form]\label{cor:closed}
+The coefficients in Proposition~\ref{prop:theta} satisfy $E=-3D$. Hence, for all $n\in\Z$,
+\[s(n)=K\,\e^{D(n-3/2)^2}\,\vartheta_4\big(\pi\theta(n-\tfrac32),q\big),\qquad K=\e^{F-9D/4}.\]
+\end{corollary}
+
+\begin{proof}
+Since $\vartheta_4(w,q)$ is even in $w$, $L(3-n)=L(n)$; and $s(3-n)=s(n)$ (Section~\ref{sec:question}). Hence $\Phi(3-n)=\Phi(n)$ for all $n\in\Z$, that is $D(3-n)^2+E(3-n)=Dn^2+En$; at $n=0$ this reads $9D+3E=0$. Then $Dn^2+En+F=D(n-\tfrac32)^2+F-\tfrac94D$.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:sigma} is the case $\kappa=2u$, $z_0=-3u$ of Hone's formula $A_n=\hat a\,\hat b^{\,n}\sigma(z_0+n\kappa)/\sigma(\kappa)^{n^2}$ \cite{H}, \cite[Thm.~1.2]{HS}, quoted in A006720 with $k\approx1.859185431$ and $z_0\approx0.2046805+1.2256947i$; indeed $2t\approx1.8591854306$ and $-3u\equiv\omega_3+2\omega_1-3t\approx0.2046805+1.2256947i \pmod\Lambda$. We gave a self-contained derivation so that every hypothesis is visible. Proposition~\ref{prop:theta} and Corollary~\ref{cor:closed} rewrite this formula with (W2), (W4) and (W5); Somos sequences have been related to theta functions before, for example in \cite{GS,Ma}, and A006720 also points to a 2026 note of Scheuerle \cite{Sch} on sigma and theta representations of Somos-4. Numerically (Section~\ref{sec:num}), $K=0.9225248790609312335477\ldots$, $D=0.1022228164799376804717721\ldots$ (twice the canonical height of $P$ in PARI's normalization), $\theta=0.6210827174482787999657\ldots$ and $q=0.0763292849002745352374\ldots$.
+\end{remark}
+
+\begin{remark}[denominators]\label{rem:eds}
+Write $x(kP)=x_k/z_k^2$ in lowest terms with $z_k>0$; the $x$-coordinate is the same in the models $Y^2=4x^3-4x+1$ and $y^2+y=x^3-x$. Then $s(n)=z_{2n-3}$ for $n\ge2$. Indeed, the first of the two identities displayed in the proof of Proposition~\ref{prop:sigma}, with $\tau=s$, $\psi_2^2=1$, $\wp(2u)=1$ and $\wp\big((2n-3)u\big)=x\big((2n-3)P\big)$ by (W1), gives
+\[x\big((2n-3)P\big)=\frac{s(n)^2-s(n-1)\,s(n+1)}{s(n)^2}.\]
+Consecutive terms of $s$ are coprime: a prime dividing $s(n)$ and $s(n+1)$, $n\ge3$, divides $s(n-1)^2=s(n+1)s(n-3)-s(n)s(n-2)$, and descending we reach $\gcd(s(2),s(3))=1$. So this fraction is in lowest terms, and Somos-4 is the sequence of denominators of the odd multiples of $P$. This agrees with the formula $s(n)=(-1)^n\,\mathrm{A006769}(2n-3)$ recorded in A006720 \cite{OEIS}, where A006769 is the elliptic divisibility sequence of $P$.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:A}}
+
+\begin{definition}
+For $d\ge0$, a \emph{PE$_d$-sum} is a function on $\{n\in\Z:n\ge n_0\}$ of the form $E(n)=\sum_{j=1}^{J}R_j(n)\prod_{i=1}^{d}\beta_{j,i}^{\,n^i}$ with $R_j\in\C[x]$ and $\beta_{j,i}\in\C^{*}$. For a function $x$ on $\{n\ge n_0\}$ and $\nu\in\R$ put $\Mean_\nu(x)=\lim_{N\to\infty}\frac1N\sum_{n=n_0}^{n_0+N-1}x(n)\,\e(-\nu n)$ when the limit exists, and $\Mean=\Mean_0$. Changing finitely many values of $x$, or $n_0$, does not change $\Mean_\nu(x)$.
+\end{definition}
+
+\begin{lemma}\label{lem:pe}
+If $f$ is C-finite and $p\in\Q[x]$ takes integer values $>d$ for $k\ge k_0$, then $k\mapsto f(p(k))$ is a PE$_{\deg p}$-sum on $k\ge k_0$. Products of PE-sums are PE-sums, and $k\mapsto E(\mathsf ak+\mathsf b)$ is a PE$_d$-sum when $E$ is.
+\end{lemma}
+
+\begin{proof}
+Let $e=\deg p$. Since $p$ takes integer values at the $e+1$ consecutive integers $k_0,\dots,k_0+e$, Newton interpolation shows that $p$ is integer-valued on $\Z$, hence a $\Z$-combination of the binomial polynomials $\binom{x}{i}$, $i\le e$; so $e!\,p(x)=\sum_{i=0}^{e}A_ix^i$ with $A_i\in\Z$. Choose $\mu_j$ with $\mu_j^{e!}=\lambda_j$. For integer $p(k)$, $\lambda_j^{p(k)}=\mu_j^{e!\,p(k)}=\prod_{i=0}^{e}(\mu_j^{A_i})^{k^i}$, and $P_j(p(k))\in\C[k]$; insert into \eqref{eq:binet}. The other claims follow from $\beta^{(\mathsf ak+\mathsf b)^i}=\prod_{h\le i}\big(\beta^{\binom ih\mathsf a^h\mathsf b^{i-h}}\big)^{k^h}$.
+\end{proof}
+
+\begin{lemma}[Weyl]\label{lem:weyl}
+Let $Q\in\R[x]$. If some coefficient of $Q$ of degree $\ge1$ is irrational, then $\Mean(\e(Q(n)))=0$. If all coefficients of degree $\ge1$ are rational with common denominator $r$, then $n\mapsto\e(Q(n))$ has period $r$.
+\end{lemma}
+
+\begin{proof}
+The first claim is Weyl's theorem \cite{Weyl}, \cite[Ch.~1, Thm.~3.2 with Thm.~2.1]{KN}. For the second, $(n+r)^i-n^i$ is divisible by $r$ in $\Z[n]$ for $i\ge1$, so $Q(n+r)-Q(n)\in\Z$.
+\end{proof}
+
+\begin{lemma}[normal form]\label{lem:nf}
+Every PE$_d$-sum can be written as $E(n)=\sum_{l=1}^{L}R_l(n)\,\rho_l(n)\,\e(Q_l(n))$ with $R_l\in\C[x]\setminus\{0\}$, $\rho_l(n)=\prod_{i=1}^{d}r_{l,i}^{\,n^i}$ with $r_{l,i}>0$, $Q_l\in\R[x]$ of degree $\le d$ with $Q_l(0)=0$, such that $\Mean\big(\e(Q_l(n)-Q_{l'}(n))\big)=0$ whenever $l\ne l'$ and $(r_{l,i})_i=(r_{l',i})_i$.
+\end{lemma}
+
+\begin{proof}
+Write $\beta_{j,i}=r_{j,i}\,\e(\varphi_{j,i})$ with $r_{j,i}>0$, $\varphi_{j,i}\in\R$; the $j$-th term is $R_j(n)\rho_j(n)\e(Q_j(n))$ with $Q_j(x)=\sum_i\varphi_{j,i}x^i$. Group the terms with equal vectors $(r_{j,i})_i$. Inside a group, call $Q\sim Q'$ if $Q-Q'\in\Q[x]$. In one class fix $Q_0$ and a common denominator $r$ of all differences $Q-Q_0$; by Lemma~\ref{lem:weyl}, $\e(Q(n)-Q_0(n))$ is $r$-periodic, hence equals $\sum_{h=0}^{r-1}w_{Q,h}\,\e(hn/r)$. So the class contributes $\sum_{h}R'_h(n)\rho(n)\e(Q_0(n)+hn/r)$ with $R'_h=\sum_Q w_{Q,h}R_Q$; drop the $h$ with $R'_h=0$. Two surviving phases of one class differ by $(h-h')x/r$ with $r\nmid h-h'$, so the mean of $\e$ of the difference is a vanishing geometric mean. Phases of different classes differ by a polynomial with an irrational coefficient of degree $\ge1$, so Lemma~\ref{lem:weyl} applies.
+\end{proof}
+
+\begin{lemma}[bounded PE-sums]\label{lem:bdd}
+Let $E$ be a PE$_d$-sum in normal form which is bounded and satisfies $\limsup_N\frac1N\sum_{n<n_0+N}|E(n)|^2>0$. Let $T=\{l:\ r_{l,i}=1\ \forall i,\ \deg R_l=0\}$. Then $T\neq\emptyset$ and $E(n)=\sum_{l\in T}R_l\,\e(Q_l(n))+o(1)$.
+\end{lemma}
+
+\begin{proof}
+Give each term the key $\kappa_l=(\log r_{l,d},\dots,\log r_{l,1},\deg R_l)\in\R^{d+1}$, ordered lexicographically, and let $\kappa^*=(\log r^*_d,\dots,\log r^*_1,k^*)$ be the largest key and $T^*$ the set of terms attaining it. If $\kappa_l<\kappa^*$ then $|R_l(n)\rho_l(n)|/(n^{k^*}\rho^*(n))\to0$; for $l\in T^*$, $R_l(n)\rho_l(n)=n^{k^*}\rho^*(n)(a_l+O(1/n))$ with $a_l\ne0$. Hence $E(n)=n^{k^*}\rho^*(n)\big(S(n)+o(1)\big)$ with $S(n)=\sum_{l\in T^*}a_l\e(Q_l(n))$. The terms in $T^*$ share one vector $(r_i)$, so by Lemma~\ref{lem:nf}, $\Mean(|S|^2)=\sum_{l\in T^*}|a_l|^2>0$ and $|S(n)|$ is bounded below by a positive constant for infinitely many $n$. If $\kappa^*>0$ lexicographically, then $n^{k^*}\rho^*(n)\to\infty$ and $E$ is unbounded. If $\kappa^*<0$, every term tends to $0$, so $E(n)\to0$. Both are excluded, so $\kappa^*=0$, $T^*=T$, and every other term has key $<0$ and tends to $0$.
+\end{proof}
+
+\begin{lemma}[finite spectrum]\label{lem:spec}
+Let $S(n)=\sum_{l\in T}a_l\,\e(Q_l(n))$ be a finite sum with $Q_l\in\R[x]$. Then $\Mean_\nu(S)$ exists for every $\nu$, and it is nonzero for only finitely many $\nu\bmod1$.
+\end{lemma}
+
+\begin{proof}
+Replacing $a_l$ by $a_l\,\e(Q_l(0))$ and $Q_l$ by $Q_l-Q_l(0)$, we may assume $Q_l(0)=0$ for all $l$. Fix $l$. If $Q_l$ has an irrational coefficient of degree $\ge2$, so does $Q_l(x)-\nu x$, and $\Mean_\nu(\e(Q_l))=0$ for every $\nu$ by Lemma~\ref{lem:weyl}. Otherwise $Q_l(x)=Q^{\mathrm{rat}}_l(x)+\varphi_lx$ with $Q^{\mathrm{rat}}_l\in\Q[x]$, so $\e(Q_l(n))=\sum_{h=0}^{r-1}w_h\,\e\big((\varphi_l+h/r)n\big)$, and $\Mean_\nu(\e(Q_l))\ne0$ forces $\nu\equiv\varphi_l+h/r\pmod1$ for some $h$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Suppose $s(\mathsf ak+\mathsf b)=f(p(k))$ for all $k\ge k_0$. Then $p$ is not constant, since $s$ is strictly increasing from $n=3$ on; so its leading coefficient is positive and $p(k)>d$ for large $k$. By Proposition~\ref{prop:theta},
+\[\mathcal E(k):=L(\mathsf ak+\mathsf b)=\frac{f(p(k))}{C\alpha^{\mathsf ak+\mathsf b}\beta^{(\mathsf ak+\mathsf b)^2}}\qquad(k\ge k_0),\]
+and by Lemma~\ref{lem:pe} the right side is a PE$_{\max(2,\deg p)}$-sum. On the other hand
+$L(\mathsf ak+\mathsf b)=\sum_{m\in\Z}c'_m\,\e(m\mathsf a\theta k)$ with $c'_m=c_m\e(m\theta\mathsf b)\ne0$ and $\sum|c'_m|<\infty$. The frequencies $m\mathsf a\theta$ are pairwise distinct mod $1$ because $\mathsf a\theta\notin\Q$ (Lemma~\ref{lem:u}). By dominated convergence:
+(i) $|\mathcal E|\le\sum|c_m|$ is bounded; (ii) $\Mean(|\mathcal E|^2)=\sum_m|c_m|^2>0$; (iii) $\Mean_{m\mathsf a\theta}(\mathcal E)=c'_m\ne0$ for every $m\in\Z$, an infinite set of frequencies mod $1$.
+By Lemmas~\ref{lem:nf} and \ref{lem:bdd}, (i) and (ii) give $\mathcal E=S+o(1)$ with $S$ a finite sum as in Lemma~\ref{lem:spec}, so $\Mean_\nu(\mathcal E)=\Mean_\nu(S)$ is nonzero for only finitely many $\nu\bmod1$. This contradicts (iii).
+\end{proof}
+
+The proof shows more: for all integers $\mathsf a\ge1$, $\mathsf b$, the sequence $k\mapsto s(\mathsf ak+\mathsf b)$ does not coincide for large $k$ with any PE$_d$-sum, whatever $d$. The obstruction is the theta factor: it has infinitely many Fourier modes ($q\neq0$) at frequencies in an irrational rotation, while a PE-sum has a finite mean-value spectrum after its unbounded parts are stripped off.
+
+\section{Proof of Theorem~\ref{thm:B}}
+
+\begin{lemma}[algebraic data]\label{lem:alg}
+Let $(p(k))_{k\ge k_0}$ be nonnegative integers and suppose $s(\mathsf ak+\mathsf b)=\sum_{j=1}^JP_j(p(k))\lambda_j^{p(k)}$ for all $k\ge k_0$, with pairwise distinct $\lambda_j\in\C^*$ and $P_j\in\C[x]$ of degree $\le H$. Then the same holds with pairwise distinct $\lambda_j\in\overline{\Q}^{*}$ and $P_j\in\overline{\Q}[x]$ of degree $\le H$.
+\end{lemma}
+
+\begin{proof}
+In $\Q[x_j,y_{j,h},w]$ ($1\le j\le J$, $0\le h\le H$) consider $F_k=\sum_{j=1}^{J}\sum_{h=0}^{H}y_{j,h}\,p(k)^h\,x_j^{p(k)}-s(\mathsf ak+\mathsf b)$ for $k\ge k_0$, and $G=w\prod_jx_j\prod_{i<j}(x_i-x_j)-1$. The given data (with $w$ chosen to make $G=0$) is a common complex zero, so the ideal $I$ they generate satisfies $1\notin I\,\C[\dots]$, hence $1\notin I\,\overline{\Q}[\dots]$. By Hilbert's Nullstellensatz over $\overline{\Q}$ there is a common zero with coordinates in $\overline{\Q}$; it satisfies every $F_k$ and $G$.
+\end{proof}
+
+\begin{theorem}[growth of linear recurrences; van der Poorten and Schlickewei \cite{vdPS}, Evertse \cite{Ev}; complete proof in the appendix of \cite{FH1}; see also \cite{FH2}]\label{thm:growth}
+Let $G_t=\sum_{i}Q_i(t)\gamma_i^t$ be a non-degenerate linear recurrence (no ratio $\gamma_i/\gamma_{i'}$, $i\ne i'$, is a root of unity) taking values in a number field, with algebraic integers $\gamma_i$, nonzero $Q_i$, and $R=\max_i|\gamma_i|>1$. Then for every $\varepsilon>0$, $|G_t|\ge R^{t(1-\varepsilon)}$ for all sufficiently large $t$.
+\end{theorem}
+
+If the $\gamma_i$ are merely algebraic, apply this to $z^tG_t$ with $z\in\Z_{\ge1}$ such that all $z\gamma_i$ are algebraic integers: this gives $|G_t|\ge R^{t(1-\varepsilon)}z^{-\varepsilon t}\ge R^{t/2}$ for small $\varepsilon$ and large $t$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Since $p$ is real-valued at large integers and the functions $n^e\beta^n$ are linearly independent, the $P_\beta$ have real coefficients; with $\beta_{\max}=\max B\ge2$ and the positivity of $p$, $\log p(n)=n\log\beta_{\max}+O(\log n)$. Suppose $s(\mathsf ak+\mathsf b)=f(p(k))$ for $k\ge k_0$. By \eqref{eq:binet} and Lemma~\ref{lem:alg}, with $H=\max_j\deg P_j$, we may assume $\lambda_j\in\overline\Q^{*}$ and $P_j\in\overline\Q[x]$ of degree $\le H$; let $K_0$ be the number field they generate.
+Let $M\ge1$ be such that $(\lambda_i/\lambda_j)^M=1$ whenever $\lambda_i/\lambda_j$ is a root of unity. The sequence $p$ satisfies the monic integer recurrence with characteristic polynomial $\prod_\beta(x-\beta)^{\deg P_\beta+1}$, so $p(k)\bmod M$ is eventually periodic: $p(k+T)\equiv p(k)\pmod M$ for $k\ge k_1$. Fix $k_\ast\ge k_1$, let $r\equiv p(k_\ast)\pmod M$ with $0\le r<M$, and for $h\ge0$ put $k_h=k_\ast+hT$ and $t_h=(p(k_h)-r)/M\in\Z$. Then $s(\mathsf ak_h+\mathsf b)=g(t_h)$, where
+\[g(t)=f(Mt+r)=\sum_{\gamma}\Big(\sum_{j:\lambda_j^M=\gamma}\lambda_j^rP_j(Mt+r)\Big)\gamma^t .\]
+By the choice of $M$, distinct values $\gamma=\lambda_j^M$ have no root-of-unity ratios, so after dropping zero coefficients $g$ is a non-degenerate recurrence with values in $K_0$; it is not identically zero since $g(t_h)\ge1$. Let $R$ be the largest $|\gamma|$ that survives. We have $\log t_h=hT\log\beta_{\max}+O(\log h)$, while by Proposition~\ref{prop:theta} $\log s(\mathsf ak_h+\mathsf b)=D\mathsf a^2T^2h^2+O(h)$ with $D>0$.
+If $R\le1$, then $|g(t)|\le c(1+t)^{H}$ for $t\ge0$ and some constant $c$, so $\log s(\mathsf ak_h+\mathsf b)=O(\log t_h)=O(h)$, a contradiction. If $R>1$, Theorem~\ref{thm:growth} gives $\log|g(t_h)|\ge\frac12t_h\log R\ge \e^{c h}$ for large $h$, again a contradiction.
+\end{proof}
+
+\section{Remarks}
+
+\begin{enumerate}
+\item \emph{Where the miracles come from.} For quadratic $p$ the sequences $f(p(n))$ are PE$_2$-sums $\sum_j R_j(n)\alpha_j^n\beta_j^{n^2}$, such as the example $\big(\alpha^{n^2}-\alpha^{-n^2}\big)/(\alpha-\alpha^{-1})$ of \cite{EZ}. Heuristically these are what formula \eqref{eq:shape} looks like when the curve degenerates to a nodal cubic: as $q\to0$ the theta factor tends to $1$ and only exponential-quadratic terms remain. Somos-4 lives on the nonsingular curve 37a1, so $q\neq0$ and the theta factor keeps all its Fourier modes; that is what Theorem~\ref{thm:A} detects.
+\item \emph{Other places.} If arbitrary increasing places are allowed, the answer is yes (Proposition~\ref{prop:literal}). On the Somos side, the proof of Theorem~\ref{thm:B} uses only that the $s(n)$ are rational numbers with $s(n)\ge1$ and $\log s(n)\asymp n^2$ (rationality enters through Lemma~\ref{lem:alg} and Theorem~\ref{thm:growth}). On the place side it uses only that $p$ takes positive integer values, satisfies a linear recurrence with integer coefficients and leading coefficient $1$, and grows at least exponentially ($p(k)\ge \e^{ck}$ for some $c>0$ and all large $k$); every such place sequence is excluded. Because Theorem~\ref{thm:A} allows arithmetic progressions of indices, it also excludes quasi-polynomial places such as $p(n)=\lfloor n^2/2\rfloor$: if $p(rk+j)$ is a polynomial in $k$ for each residue $j$ modulo $r$, then already $s(rk)=f(p(rk))$ for all large $k$ contradicts Theorem~\ref{thm:A}. Place classes such as $\lfloor n^{3/2}\rfloor$ are not covered.
+\item \emph{Ground field.} Allowing $f$ to take values in any field of characteristic $0$ changes nothing: the finitely many constants generate a field embeddable in $\C$.
+\end{enumerate}
+
+\section{Numerical verification}\label{sec:num}
+
+All checks are in three scripts in the folder \texttt{code} of \url{https://github.com/Kapersky1337/somos4-cfinite}, next to their output; they reproduce from scratch (a few seconds) with
+\begin{verbatim}
+cd code; python3 exact_checks.py; python3 numerics.py; gp -q -f pari_check.gp
+\end{verbatim}
+(Python 3 with mpmath; PARI/GP).
+\begin{itemize}
+\item \texttt{exact\_checks.py} (rational arithmetic): integrality of $s(n)$ for $0\le n\le400$ and $s(n)>s(n-1)$ for $4\le n\le400$; the two literal-reading embeddings; $2P,3P,4P$; $\psi_1,\dots,\psi_{12}$ from $\psi_{k+1}\psi_{k-1}=\psi_k^2(\wp(u)-\wp(ku))$, which equal $(-1)^{k-1}$A006769$(k)$ (the two normalizations of division values agree for odd $k$); $s(n)=(-1)^n\psi_{2n-3}$ for $0\le n\le7$; the Nagell-Lutz test; the two-sided extension, with $s(n)=s(3-n)$ for $-397\le n\le-1$; $\gcd(s(n),s(n+1))=1$ for $0\le n<400$; $x((2n-3)P)=(s(n)^2-s(n-1)s(n+1))/s(n)^2$ in lowest terms, so $s(n)=z_{2n-3}$, for $2\le n\le100$; on the short model $Y^2=X^3-16X+16$, $X=4x$, the denominators are $z_k/2$ for $5\mid k$ and $z_k$ otherwise ($k\le197$). All PASS.
+\item \texttt{numerics.py} (mpmath, 60 digits; 684 digits for integer recovery):
+\begin{itemize}
+\item sanity checks of $\sigma$ and $\wp$: the differential equation, $\wp=-(\log\sigma)''$, (W2) and (W3) hold with errors below $10^{-59}$, and $\sigma$ matches its Taylor series up to the expected truncation error;
+\item $t=0.92959271528539567440519934\ldots$ with $\wp(u)=0$, $\wp'(u)=1$; and $\wp(2u)=1$, $\wp(3u)=-1$, $\wp(4u)=2$ when printed to 30 significant digits, with imaginary parts below $10^{-60}$;
+\item Proposition~\ref{prop:sigma} for $-25\le n\le25$ (relative error below $10^{-57}$); Proposition~\ref{prop:theta} for $-50\le n\le400$ ($|\log$ error$|<10^{-55}$); exact recovery of the integers $s(0),\dots,s(120)$ from \eqref{eq:shape}; the closed form of Corollary~\ref{cor:closed} for $-50\le n\le300$;
+\item $D=0.10222281647993768047177219951\ldots$, matching A006720 and Hone's expression $\zeta(\omega_1)\kappa^2/(2\omega_1)-\log|\sigma(\kappa)|$; $E/D=-3$, as Corollary~\ref{cor:closed} requires;
+\item $\theta=0.62108271744827879996576945957\ldots$ and $\vartheta_4(\R)\subset[0.8472,1.1528]$; the continued fraction of $\theta$ begins $[0;1,1,1,1,1,3,2,1,2,1,83,1,1,23396,\dots]$;
+\item empirical mean values $\Mean_{m\theta}(L)$ over $20000$ terms agree with $c_m$ to within $10^{-4}$ for $m=0,1$ (for $m=2,3$ the $c_m$ are below this tolerance).
+\end{itemize}
+\item \texttt{pari\_check.gp} (PARI/GP 2.19.1, 77 digits): $E(\Q)$ has trivial torsion and $P$ infinite order; the period lattice agrees with the one above (\texttt{E.omega} is $[2\omega_1,-2\omega_3]$), and \texttt{ellpointtoz} returns $t+\omega_3$ with the same $t$ to all 30 digits printed by \texttt{numerics.py}; $2\,\mathrm{ellheight}(P)=0.1022228164799376804717721995\ldots=D$; independently of the Python code, $s(n)=z_{2n-3}$ and $x((2n-3)P)=1-s(n-1)s(n+1)/s(n)^2$ for $2\le n\le199$, the short-model denominators for $k\le400$, and that $y^2+y=x^3-x$ has $5$ points over $\mathbb F_2$, with $P$ of order $5$ there.
+\end{itemize}
+
+\section{What is proved}\label{sec:proved}
+
+\begin{itemize}
+\item \textbf{Literal question:} yes, trivially (Proposition~\ref{prop:literal}).
+\item \textbf{Polynomial places, complete and elementary:} Theorem~\ref{thm:A}. It relies only on the classical facts (W1) to (W5), Nagell-Lutz (or $E(\Q)\cong\Z$ for 37a1), and Weyl's theorem. It holds for complex C-finite $f$, every integer-valued polynomial place, and along every arithmetic progression of indices.
+\item \textbf{Exponential-polynomial places:} Theorem~\ref{thm:B}, complete modulo Theorem~\ref{thm:growth}, a published, deep and ineffective result (Subspace Theorem). With Theorem~\ref{thm:A} this covers all places $\mathrm{POL}(n,2^n,\dots,m^n)$ of the Main Theorem of \cite{EZ} (Corollary~\ref{cor}).
+\item \textbf{Not claimed:} place classes outside these (for example $\lfloor n^{3/2}\rfloor$); any statement about other Somos sequences, although the argument for Theorem~\ref{thm:A} applies whenever the analogue of \eqref{eq:shape} holds with an irrational frequency. No formal (Lean) verification was attempted.
+\item \textbf{Closest earlier work.} Luca and Ward \cite{LW} prove that an elliptic sequence is not a sampled linear recurrence sequence: if a rational point of infinite order on a curve $y^2=x^3+Ax+B$ ($A,B\in\Z$) has multiples $(x_n/z_n^2,\,y_n/z_n^3)$ in lowest terms, then $(z_n)$ is not eventually equal to $(u_{n^2})$ for any integer linear recurrence sequence $u$, whatever the signs of the $z_n$. By Remark~\ref{rem:eds}, Somos-4 is the sequence $s(n)=z_{2n-3}$ of odd-index terms of the analogous sequence for $P=(0,0)$ on the minimal model $y^2+y=x^3-x$; on the short model $Y^2=X^3-16X+16$, $X=4x$, the denominators are $z_n/2$ if $5\mid n$ and $z_n$ otherwise, as $P$ has order $5$ modulo $2$. Their theorem constrains the whole sequence at the squares and says nothing about the odd-index terms alone, or about places other than $n^2$. So it does not answer Rowland's question, and it does not mention Somos sequences or \cite{EZ}. Conversely, Theorem~\ref{thm:A} gives their conclusion for this point, for positive denominators and with $u$ any C-finite sequence over $\C$: if $z_n=u(n^2)$ for all large $n$, then $s(m)=u\big((2m-3)^2\big)$ for all large $m$, which Theorem~\ref{thm:A} excludes. On the short model one restricts to $m\equiv0\pmod5$, where $5\nmid 2m-3$.
+\item \textbf{Novelty check} (13 December 2026): no answer found on Zeilberger's page for the paper or his \texttt{claude.html} page, in OEIS A006720, Eric Rowland's papers, Padhi's arXiv:2608.11290, Bell and Sun \cite{BS} (closure properties of dynamical sequences; it does not address the question), the 2026 preprints arXiv:2604.05280 (Xu, elliptic sequences over commutative rings) and arXiv:2609.15754 (Scheuerle, Somos-4 from an algebraic generating function), or in arXiv, Zenodo and GitHub searches. The only closely related result we found is \cite{LW}, discussed above. The ingredients are classical, so experts may regard Theorem~\ref{thm:A} as folklore, but we did not find it stated.
+\end{itemize}
+
+\paragraph{Acknowledgement.} This note was prepared in collaboration with an AI system (Claude, Anthropic). It has not yet been refereed. All numerical statements can be reproduced with the scripts listed in Section~\ref{sec:num}.
+
+\begin{thebibliography}{99}
+\bibitem{EZ} S.~B. Ekhad and D. Zeilberger, How to generate as many Somos-like miracles as you wish, J. Difference Equ. Appl. 20 (2014), 852-858, doi:10.1080/10236198.2013.823956; arXiv:1303.5306 (21 March 2013); revised version of 12 June 2013 at \url{https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/somos.html}.
+\bibitem{OEIS} OEIS Foundation, The On-Line Encyclopedia of Integer Sequences, A006720 (Somos-4) and A006769.
+\bibitem{Mal} J.~L. Malouf, An integer sequence from a rational recursion, Discrete Math. 110 (1992), 257-261.
+\bibitem{H} A.~N.~W. Hone, Elliptic curves and quadratic recurrence sequences, Bull. London Math. Soc. 37 (2005), 161-171.
+\bibitem{HS} C.~S. Swart and A.~N.~W. Hone, Integrality and the Laurent phenomenon for Somos 4 sequences, arXiv:math/0508094 (v4, 2006), Theorem 1.2. Published as A. N. W. Hone and C. S. Swart, Integrality and the Laurent phenomenon for Somos 4 and Somos 5 sequences, Math. Proc. Cambridge Philos. Soc. 145 (2008), 65-85.
+\bibitem{GS} R.~W. Gosper and R.~C. Schroeppel, Somos sequence near-addition formulas and modular theta functions, arXiv:math/0703470 (2007).
+\bibitem{Ma} X. Ma, Magic determinants of Somos sequences and theta functions, Discrete Math. 310 (2010), 1-5.
+\bibitem{Sch} T. Scheuerle, From direct algebraic generating functions to elliptic sigma and theta representations of Somos-4 sequences, ResearchGate (2026), doi:10.13140/RG.2.2.19092.67200.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \S\S20.2, 20.5, 23.2, 23.5, 23.6, 23.10, https://dlmf.nist.gov.
+\bibitem{Sil} J.~H. Silverman, The Arithmetic of Elliptic Curves, 2nd ed., Springer GTM 106, 2009.
+\bibitem{Weyl} H. Weyl, \"Uber die Gleichverteilung von Zahlen mod. Eins, Math. Ann. 77 (1916), 313-352.
+\bibitem{KN} L. Kuipers and H. Niederreiter, Uniform Distribution of Sequences, Wiley, 1974.
+\bibitem{vdPS} A.~J. van der Poorten and H.~P. Schlickewei, The growth conditions for recurrence sequences, Macquarie Math. Reports 82-0041 (1982).
+\bibitem{Ev} J.-H. Evertse, On sums of S-units and linear recurrences, Compositio Math. 53 (1984), 225-244.
+\bibitem{FH1} C. Fuchs and S. Heintze, On the growth of linear recurrences in function fields, Bull. Aust. Math. Soc. 104 (2021), 11-20.
+\bibitem{FH2} C. Fuchs and S. Heintze, On the growth of multi-recurrences, Arch. Math. (Basel) 119 (2022), 489-494, doi:10.1007/s00013-022-01775-5; arXiv:2202.03298.
+\bibitem{BS} J.~P. Bell and Y. Sun, Dynamical sequences: closure properties and automatic identity proving, arXiv:2602.07576 (2026).
+\bibitem{LW} F. Luca and T. Ward, An elliptic sequence is not a sampled linear recurrence sequence, New York J. Math. 22 (2016), 1319-1338; arXiv:1610.08109.
+\end{thebibliography}
+
+\end{document}

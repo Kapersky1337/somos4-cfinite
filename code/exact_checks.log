@@ -1,0 +1,38 @@
+PASS Somos-4 integral for n <= 400 (A006720 indexing s(0..3)=1)
+PASS s(n) > s(n-1) for 4 <= n <= 400
+PASS first terms match OEIS A006720
+PASS f(N) = 2 f(N-1) - f(N-2) for 6 <= N < 10^4 (order-5 recurrence, char poly x^5-2x^4+x^3)
+PASS a(n) = f(place(n)) for 1 <= n < 30 with strictly increasing places
+PASS g(N) = 2 g(N-2) - g(N-4) for 5 <= N < 10^4 (char poly (x^2-1)^2, so c_4 = -1)
+PASS a(n) = g(place(n)) for 1 <= n < 30 with strictly increasing places
+PASS P = (0,1) on Y^2 = 4x^3 - 4x + 1
+PASS 1P on curve
+PASS 2P on curve
+PASS 3P on curve
+PASS 4P on curve
+PASS 5P on curve
+PASS 6P on curve
+PASS 7P on curve
+PASS 8P on curve
+PASS 9P on curve
+PASS 10P on curve
+PASS 11P on curve
+PASS 12P on curve
+  multiples: {1: ('0', '1'), 2: ('1', '1'), 3: ('-1', '-1'), 4: ('2', '-5'), 5: ('1/4', '-1/4'), 6: ('6', '29')}
+PASS x(2P) = 1
+PASS x(3P) = -1
+PASS x(4P) = 2
+PASS Y(P) = p'(u) = 1
+  psi_1..psi_12 = ['1', '-1', '-1', '-1', '2', '1', '-3', '5', '7', '4', '-23', '-29']
+PASS psi_3 = psi_4 = -1 (so psi_2^2 = psi_4^2 = 1)
+PASS psi_k = (-1)^(k-1) A006769(k) for k <= 12 (equal for odd k)
+PASS s(n) = (-1)^n psi_{2n-3}(u) for 0 <= n <= 7
+PASS 4P = (8, -20) on Y'^2 = X^3 - 16X + 16
+PASS Nagell-Lutz: Y(4P)^2 = 400 does not divide 4a^3+27b^2 = -9472, so 4P (hence P) has infinite order
+PASS recurrence identity rechecked n <= 400
+PASS two-sided extension by the backward recurrence: s(n) = s(3-n) for -397 <= n <= -1
+PASS two-sided sequence is positive and satisfies the recurrence at every index -396 <= n <= 400
+PASS gcd(s(n), s(n+1)) = 1 for 0 <= n < 400
+PASS x((2n-3)P) = (s(n)^2 - s(n-1)s(n+1))/s(n)^2 and z_(2n-3) = s(n) for 2 <= n <= 100
+PASS short model X = 4x: denominator z_k/2 if 5 | k, else z_k; 2 | z_k iff 5 | k (1 <= k <= 197)
+ALL EXACT CHECKS PASS
